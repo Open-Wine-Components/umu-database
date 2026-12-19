@@ -192,4 +192,8 @@ If no store and/or codename is specified it will search instead search the 'umu'
 
 -   For example, [_Genshin Impact_](https://genshin.hoyoverse.com/en/) has two standalone versions, namely one from Hoyo and one from PlayPC. Leave a note stating which one it is.
 
-7\. Run `./tools/preflight-check.py` to make sure your addition is valid. A [pre-commit](<https://pre-commit.com/>) hook to do this is available as well.
+7\. Optionally include `EXE_STRINGS` (the game's or launcher's executable name):
+-   Used by the database website search and API (`exe_string`) to help identify games or standalone installers by their `.exe` filename (for example `AlanWake2.exe` for _Alan Wake 2_ or `STOVESetup.exe` for _STOVE Client_).
+
+
+8\. Run `./tools/preflight-check.py` to make sure your addition is valid. A [pre-commit](<https://pre-commit.com/>) hook to do this is available as well.
