@@ -24,3 +24,5 @@ Make sure to run `nile library sync` before import to ensure latest metadata
 ## preflight-check.py
 
 makes sure the csv is valid, used in GitHub action on each push
+
+Rejects entries whose `UMU_ID` has no more digits than the longest current Steam AppID (7) and contains the entry's codename. Those IDs can collide with a real Steam AppID.
