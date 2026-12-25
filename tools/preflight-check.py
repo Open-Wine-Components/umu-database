@@ -11,6 +11,9 @@ SUPPORTED_STORES = [
 
 EXPECTED_COLS = 7  # TITLE, STORE, CODENAME, UMU_ID, ACRONYM(opt), EXE_STRING(opt), NOTE(opt)
 
+# Longest current Steam AppID, in digits. Update this if Valve assigns longer IDs.
+MAX_STEAM_APPID_LENGTH = 7
+
 def main():
     if len(sys.argv) < 2:
         print("Usage: validate_csv.py <path-to-csv>")
@@ -65,6 +68,18 @@ def main():
 
             # Preserve existing behavior: skip "none/none" releases
             if store == "none" and codename == "none":
+                continue
+
+            # Non-Steam numeric IDs of Steam AppID length can collide with a real
+            # Steam game if the UMU_ID is built from that storefront codename.
+            umu_id_digits = sum(char.isdigit() for char in umu_id)
+            if umu_id_digits <= MAX_STEAM_APPID_LENGTH and codename in umu_id:
+                print(
+                    f"::error file={filename},line={i}::UMU_ID '{umu_id}' contains "
+                    f"codename '{codename}' and has no more than "
+                    f"{MAX_STEAM_APPID_LENGTH} digits"
+                )
+                has_error = True
                 continue
 
             # Duplicates should be per game+store+codename
